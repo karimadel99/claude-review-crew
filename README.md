@@ -106,7 +106,7 @@ In a monorepo the stack is detected per touched package, so one review can cover
 
 - `stack`: `"auto"` (default) detects from `package.json`. Pin it when detection guesses wrong, e.g. `["next", "node"]`.
 - `bilingual`: `true` adds an Arabic summary ahead of the English report and treats RTL breakage as blocking.
-- `openapi_spec`: path to your spec. Without it, the API contract reviewer looks for a spec, a generated client, or shared schemas on its own.
+- `openapi_spec`: path to your spec. Without it, the API contract reviewer looks for a spec, a generated client, shared schemas, or hand-written API docs on its own.
 
 ## Severity
 
