@@ -24,7 +24,7 @@ Empty change set → say so in one line and stop.
 ## 2. Setup
 - Load the `claude-review-crew:review-rubric` skill for severity levels, finding format, and verdict rules.
 - Read `review.config.json` at the repo root if it exists. Defaults: `stack: auto`, `bilingual: false`, `openapi_spec: null`, `max_findings: 25`.
-- Resolve the stack. If `stack` is a name or a list of names from `react`, `next`, `vue`, `node`, use it (`next` includes `react`). If it is `auto` or missing, detect it: read the root `package.json` and the nearest `package.json` above each touched file, then map their dependencies and take the union.
+- Resolve the stack. If `stack` is a name or a list of names from `react`, `next`, `vue`, `node`, use it (`next` includes `react`). If it is `auto` or missing, detect it: read the root `package.json` and the nearest `package.json` above each touched file, then map their dependencies and take the union. Find those files with `git ls-files -- 'package.json' '*/package.json'`, so only tracked manifests count and copies under `node_modules`, build output, or a worktree folder are never read.
 
 | Dependency | Stack |
 |---|---|

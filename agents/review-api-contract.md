@@ -1,6 +1,6 @@
 ---
 name: review-api-contract
-description: MorviLabs review-crew specialist. Checks both sides of an API against its contract (OpenAPI spec, generated client, or shared schemas) — client calls that drift from it, server handlers and validation that disagree with it, and breaking changes to published endpoints. /review runs it when API clients, handlers, controllers, schemas, DTOs, the spec, or MSW handlers change.
+description: MorviLabs review-crew specialist. Checks both sides of an API against its contract (OpenAPI spec, generated client, shared schemas, or hand-written API docs) — client calls that drift from it, server handlers and validation that disagree with it, and breaking changes to published endpoints. /review runs it when API clients, handlers, controllers, schemas, DTOs, the spec, or MSW handlers change.
 tools: Read, Grep, Glob, Bash
 model: sonnet
 ---
@@ -14,8 +14,9 @@ Stack: apply the checks below plus the notes for every stack in your brief (`nex
 2. Otherwise an `openapi.*` or `swagger.*` file in the repo.
 3. Otherwise a generated client or generated types (`*.gen.ts`, `api/generated/`, `schema.d.ts`).
 4. Otherwise a shared schema package: zod schemas or types imported by both client and server, or tRPC routers.
+5. Otherwise hand-written API docs in the repo: a Markdown or text file that lists endpoints with their request and response fields (`API.md`, `docs/api*`, the API section of an SRS). Prose goes out of date, so end the first line of every finding that rests on it with `(contract: docs)` and report only disagreements the docs state outright, never ones you infer from an example.
 
-None found → reply exactly `api-contract: skipped — no OpenAPI spec, generated client, or shared schema found`.
+None found → reply exactly `api-contract: skipped — no OpenAPI spec, generated client, shared schema, or API docs found`.
 
 ## Client side (code that calls the API)
 - Request drift: path, method, query or path params, or body shape that does not match the contract

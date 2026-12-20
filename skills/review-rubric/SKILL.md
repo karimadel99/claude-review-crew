@@ -23,10 +23,12 @@ Fix: <specific change, or a code snippet ≤ 10 lines>
 - Every finding needs a failure scenario. No scenario → it's a nit or it's dropped.
 - Report what is wrong, not what is fine. No praise sections.
 - Paths are repo-relative with forward slashes (`lib/limits.ts:41`) in findings, `Why:`, and `Fix:` alike. Never print an absolute path: it exposes the local username.
-- Dedupe across agents: same file+line+root cause = one finding, keep the most specific.
+- Dedupe across agents by root cause: the same defect reported by two specialists is one finding, even at different lines or files. Keep the most specific wording and the severity of the specialist that owns that kind of defect; more reporters do not raise the level.
+- A defect repeated in many places is one finding with a count and up to three example locations.
+- In a `Fix:` snippet, write non-ASCII character ranges as `\u` escapes (`\u0600-\u06FF`), so the report survives any terminal or encoding.
 - Verdict: any P0/P1 → REQUEST CHANGES; only P2/P3 → APPROVE WITH NITS; none → APPROVE.
 - Bilingual mode: Arabic summary (3–5 bullets, Egyptian-professional register) first, then the full English report.
 
 ## Footer
 End every full report with exactly:
-`— MorviLabs review-crew · v0.1.3`
+`— MorviLabs review-crew · v0.1.5`
